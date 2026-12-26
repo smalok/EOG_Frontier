@@ -1,0 +1,23 @@
+# Exclude training, datasets, weights, logs, secrets, and non-backend artifacts from production builds
+training/
+data/
+docs/
+frontend/
+firmware/
+*.h5
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.tflite
+*.ipynb
+*.log
+.env
+.env.*
+!.env.example
+*.key
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.git/

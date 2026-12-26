@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+:root {
+  --bg-sidebar: #0f0f10;
+  --bg-page: #141415;
+  --bg-card: #19191b;
+  --bg-raised: #232325;
+  --border-hairline: rgba(237, 237, 237, 0.08);
+  --border-strong: rgba(237, 237, 237, 0.14);
+  --text-primary: #ededed;
+  --text-secondary: #a1a1a6;
+  --text-muted: #85858b;
+  --accent: #14b8a6;
+  --accent-muted: rgba(20, 184, 166, 0.14);
+  --accent-ink: #071e1b;
+  --positive: #4cc38a;
+  --positive-muted: rgba(76, 195, 138, 0.14);
+  --warning: #d49b35;
+  --warning-muted: rgba(212, 155, 53, 0.14);
+  --negative: #e5484d;
+  --negative-muted: rgba(229, 72, 77, 0.14);
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-sidebar: var(--bg-sidebar);
+  --color-page: var(--bg-page);
+  --color-card: var(--bg-card);
+  --color-raised: var(--bg-raised);
+  --color-hairline: var(--border-hairline);
+  --color-hairline-strong: var(--border-strong);
+  --color-primary-text: var(--text-primary);
+  --color-secondary-text: var(--text-secondary);
+  --color-muted-text: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-muted: var(--accent-muted);
+  --color-accent-ink: var(--accent-ink);
+  --color-positive: var(--positive);
+  --color-positive-muted: var(--positive-muted);
+  --color-warning: var(--warning);
+  --color-warning-muted: var(--warning-muted);
+  --color-negative: var(--negative);
+  --color-negative-muted: var(--negative-muted);
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--border-hairline);
+}
+
+html,
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+ * EogLoader — 5-Stage Seamless 3.0s Biopotential Cycle
+ *   0% Start (center) -> 22% Left Saccade -> 48% Blink Peak ->
+ *   72% Right Saccade -> 100% Return to center
+ * ========================================================================== */
+.eog-loader-ring {
+  transform-box: view-box;
+  transform-origin: 180px 70px;
+  animation: eog-ring-rotate 18s linear infinite;
+}
+
+.eog-loader-iris {
+  transform-box: view-box;
+  transform-origin: 180px 70px;
+  animation: eog-iris-saccade 3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.eog-loader-eyelids,
+.eog-loader-eye-clip {
+  transform-box: view-box;
+  transform-origin: 180px 70px;
+  animation: eog-eyelid-blink 3s ease-in-out infinite;
+}
+
+.eog-loader-creases {
+  transform-box: view-box;
+  transform-origin: 180px 70px;
+  animation: eog-creases-breathe 3s ease-in-out infinite;
+}
+
+.eog-loader-wave-flow {
+  stroke-dasharray: 220 26;
+  animation: eog-wave-dash 3s linear infinite;
+}
+
+.eog-loader-saccade-left {
+  opacity: 0;
+  animation: eog-saccade-left-pulse 3s ease-in-out infinite;
+}
+
+.eog-loader-saccade-right {
+  opacity: 0;
+  animation: eog-saccade-right-pulse 3s ease-in-out infinite;
+}
+
+.eog-loader-blink-spikes {
+  opacity: 0;
+  animation: eog-blink-spike-pulse 3s ease-in-out infinite;
+}
+
+.eog-loader-pupil {
+  transform-box: view-box;
+  transform-origin: 180px 70px;
+  animation: eog-pupil-pulse 3s ease-in-out infinite;
+}
+
+@keyframes eog-ring-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes eog-iris-saccade {
+  0%,
+  10% {
+    transform: translateX(0px);
+  }
+  20%,
+  28% {
+    transform: translateX(-18px);
+  }
+  38%,
+  56% {
+    transform: translateX(0px);
+  }
+  68%,
+  78% {
+    transform: translateX(18px);
+  }
+  90%,
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+@keyframes eog-eyelid-blink {
+  0%,
+  39% {
+    transform: scaleY(1);
+  }
+  45% {
+    transform: scaleY(0.14);
+  }
+  49% {
+    transform: scaleY(0.14);
+  }
+  56%,
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes eog-creases-breathe {
+  0%,
+  39% {
+    transform: scaleY(1);
+    opacity: 0.9;
+  }
+  47% {
+    transform: scaleY(0.72);
+    opacity: 0.55;
+  }
+  57%,
+  100% {
+    transform: scaleY(1);
+    opacity: 0.9;
+  }
+}
+
+@keyframes eog-wave-dash {
+  from {
+    stroke-dashoffset: 246;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes eog-saccade-left-pulse {
+  0%,
+  11% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  34%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes eog-saccade-right-pulse {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  72% {
+    opacity: 1;
+  }
+  86%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes eog-blink-spike-pulse {
+  0%,
+  39% {
+    opacity: 0;
+  }
+  47% {
+    opacity: 1;
+  }
+  51% {
+    opacity: 0.92;
+  }
+  60%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes eog-pupil-pulse {
+  0%,
+  42% {
+    transform: scale(1);
+  }
+  48% {
+    transform: scale(0.92);
+  }
+  70% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eog-loader-ring,
+  .eog-loader-iris,
+  .eog-loader-eyelids,
+  .eog-loader-eye-clip,
+  .eog-loader-creases,
+  .eog-loader-wave-flow,
+  .eog-loader-saccade-left,
+  .eog-loader-saccade-right,
+  .eog-loader-blink-spikes,
+  .eog-loader-pupil {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  :root {
+    --bg-page: #ffffff;
+    --bg-card: #ffffff;
+    --bg-raised: #f8fafc;
+    --border-hairline: #cbd5e1;
+    --border-strong: #94a3b8;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #475569;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    overflow: visible !important;
+  }
+  main {
+    max-width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

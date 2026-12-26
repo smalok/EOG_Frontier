@@ -1,0 +1,670 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-23T16:11:11.794233+00:00",
+  "branches": {
+    "ALS": {
+      "file": "als_ensemble.pt",
+      "sha256": "8205191f0707eb00820916313e33e539c36e5a00fd0e8d6f9352ed7152108e6e",
+      "onnx_file": "als_ensemble.onnx",
+      "onnx_sha256": "025f239780a61cd08139144c9bff428f533babbde413df437ad30bbec21e48db",
+      "onnx_parity_max_diff": 3.58e-07,
+      "ensemble_folds": 5,
+      "fold_best_epochs": [
+        17,
+        9,
+        14,
+        6,
+        18
+      ],
+      "model_version": "als-low-sample-v2.0",
+      "validation_status": "experimental_low_sample",
+      "is_untrained_scaffold": false,
+      "dataset_keys": [
+        "ds007526_rest",
+        "ds006036",
+        "eeget_als",
+        "ds004348_wake",
+        "ds007338"
+      ],
+      "channel_modes": {
+        "ds007526_rest": "bipolar_eog_proxy",
+        "ds006036": "frontal_eeg_proxy",
+        "eeget_als": "frontal_eeg_proxy",
+        "ds004348_wake": "dedicated_eog",
+        "ds007338": "frontal_eeg_proxy"
+      },
+      "sample_rate_sps": 250,
+      "epoch_len": 250,
+      "n_subjects_pos": 6,
+      "n_subjects_neg": 385,
+      "n_epochs": 17700,
+      "cross_disease_negatives": true,
+      "thresholds": {
+        "initial": 0.64,
+        "confirm": 0.69,
+        "high": 0.81,
+        "youden_threshold": 0.599334,
+        "min_spec_target": 0.85,
+        "search_range": [
+          0.05,
+          0.9
+        ]
+      },
+      "calibrator": {
+        "method": "platt_prior_adjusted",
+        "scale": 0.943527,
+        "bias": 0.338908,
+        "pooled_bias": -2.821632,
+        "prior_pos": 0.040678,
+        "target_prior": 0.5,
+        "logit_shift": 3.16054,
+        "cv_scores": {
+          "identity": 0.320111,
+          "temperature": 0.321122,
+          "platt": 0.040226
+        }
+      },
+      "fusion_head": null,
+      "ablation_waveform_vs_hybrid": {
+        "selected": "waveform_only_calibrated",
+        "waveform": {
+          "within_auroc": 0.837255,
+          "pooled_auroc": 0.881818,
+          "ece": 0.005644,
+          "brier": 0.037237,
+          "max_cross_disease_fpr": 0.0
+        },
+        "hybrid": {
+          "within_auroc": 0.873529,
+          "ece": 0.007013,
+          "brier": 0.035809,
+          "max_cross_disease_fpr": 0.0
+        }
+      },
+      "calibration_metrics_oof": {
+        "ece": 0.041117,
+        "brier": 0.172288,
+        "balanced_ece": 0.041117,
+        "balanced_brier": 0.172288,
+        "pooled_ece": 0.005644,
+        "pooled_brier": 0.037237,
+        "method": "platt_prior_adjusted"
+      },
+      "cv_metrics_epoch": {
+        "oof_auroc": 0.806164,
+        "oof_auprc": 0.112047,
+        "oof_sensitivity": 0.684722,
+        "oof_specificity": 0.753887,
+        "oof_f1": 0.182864
+      },
+      "cv_metrics_subject": {
+        "oof_auroc": 0.881818,
+        "oof_auprc": 0.070229,
+        "oof_sensitivity": 0.833333,
+        "oof_specificity": 0.851948,
+        "oof_f1": 0.147059,
+        "within_cohort_auroc": 0.837255,
+        "within_cohort_sensitivity": 0.833333,
+        "within_cohort_specificity": 0.788235,
+        "within_cohort_f1": 0.212766
+      },
+      "oof_cohort_firing_rates": {
+        "ad:ds006036": {
+          "is_positive_class": false,
+          "n_subjects": 36,
+          "fired": 3,
+          "rate": 0.0833,
+          "mean_prob": 0.4792
+        },
+        "als:eeget_als": {
+          "is_positive_class": true,
+          "n_subjects": 6,
+          "fired": 5,
+          "rate": 0.8333,
+          "mean_prob": 0.678
+        },
+        "hc:ds004348_wake": {
+          "is_positive_class": false,
+          "n_subjects": 5,
+          "fired": 5,
+          "rate": 1.0,
+          "mean_prob": 0.7938
+        },
+        "hc:ds006036": {
+          "is_positive_class": false,
+          "n_subjects": 29,
+          "fired": 7,
+          "rate": 0.2414,
+          "mean_prob": 0.4984
+        },
+        "hc:ds007338": {
+          "is_positive_class": false,
+          "n_subjects": 1,
+          "fired": 0,
+          "rate": 0.0,
+          "mean_prob": 0.5587
+        },
+        "hc:ds007526_rest": {
+          "is_positive_class": false,
+          "n_subjects": 28,
+          "fired": 2,
+          "rate": 0.0714,
+          "mean_prob": 0.3167
+        },
+        "hc:eeget_als": {
+          "is_positive_class": false,
+          "n_subjects": 170,
+          "fired": 36,
+          "rate": 0.2118,
+          "mean_prob": 0.5545
+        },
+        "pd:ds007526_rest": {
+          "is_positive_class": false,
+          "n_subjects": 116,
+          "fired": 4,
+          "rate": 0.0345,
+          "mean_prob": 0.2217
+        }
+      },
+      "caveat": "EXPERIMENTAL LOW-SAMPLE MODEL (n=6 ALS subjects in EEGET-ALS vs. 385 negative subjects). Trained with cross-disease negatives and OOF calibration to suppress false alarms, but high statistical variance remains. Not validated for screening."
+    },
+    "AD": {
+      "file": "ad_ensemble.pt",
+      "sha256": "5bb46e1583bceeae6872acff9260c2d2d8b31d78d3356286d64dfe8704af90e7",
+      "onnx_file": "ad_ensemble.onnx",
+      "onnx_sha256": "ed87092919b11d59067761327487a3004c06bd8d0d2276d0edf5a11bb021bb2b",
+      "onnx_parity_max_diff": 3.58e-07,
+      "ensemble_folds": 5,
+      "fold_best_epochs": [
+        9,
+        13,
+        13,
+        15,
+        3
+      ],
+      "model_version": "ad-bagged-v2.0",
+      "validation_status": "public_proxy_cv_trained",
+      "is_untrained_scaffold": false,
+      "dataset_keys": [
+        "ds007526_rest",
+        "ds006036",
+        "eeget_als",
+        "ds004348_wake",
+        "ds007338"
+      ],
+      "channel_modes": {
+        "ds007526_rest": "bipolar_eog_proxy",
+        "ds006036": "frontal_eeg_proxy",
+        "eeget_als": "frontal_eeg_proxy",
+        "ds004348_wake": "dedicated_eog",
+        "ds007338": "frontal_eeg_proxy"
+      },
+      "sample_rate_sps": 250,
+      "epoch_len": 250,
+      "n_subjects_pos": 36,
+      "n_subjects_neg": 355,
+      "n_epochs": 17700,
+      "cross_disease_negatives": true,
+      "thresholds": {
+        "initial": 0.605,
+        "confirm": 0.655,
+        "high": 0.78,
+        "youden_threshold": 0.609474,
+        "min_spec_target": 0.85,
+        "search_range": [
+          0.05,
+          0.9
+        ]
+      },
+      "calibrator": {
+        "method": "platt_prior_adjusted",
+        "scale": 0.943168,
+        "bias": 0.038098,
+        "pooled_bias": -1.935211,
+        "prior_pos": 0.122034,
+        "target_prior": 0.5,
+        "logit_shift": 1.973309,
+        "cv_scores": {
+          "identity": 0.39466,
+          "temperature": 0.395865,
+          "platt": 0.106882
+        }
+      },
+      "fusion_head": null,
+      "ablation_waveform_vs_hybrid": {
+        "selected": "waveform_only_calibrated",
+        "waveform": {
+          "within_auroc": 0.816092,
+          "pooled_auroc": 0.70493,
+          "ece": 0.009545,
+          "brier": 0.101796,
+          "max_cross_disease_fpr": 0.0
+        },
+        "hybrid": {
+          "within_auroc": 0.750958,
+          "ece": 0.004159,
+          "brier": 0.100083,
+          "max_cross_disease_fpr": 0.0
+        }
+      },
+      "calibration_metrics_oof": {
+        "ece": 0.021132,
+        "brier": 0.223875,
+        "balanced_ece": 0.021132,
+        "balanced_brier": 0.223875,
+        "pooled_ece": 0.009545,
+        "pooled_brier": 0.101796,
+        "method": "platt_prior_adjusted"
+      },
+      "cv_metrics_epoch": {
+        "oof_auroc": 0.688498,
+        "oof_auprc": 0.23011,
+        "oof_sensitivity": 0.499537,
+        "oof_specificity": 0.763642,
+        "oof_f1": 0.312211
+      },
+      "cv_metrics_subject": {
+        "oof_auroc": 0.701017,
+        "oof_auprc": 0.271375,
+        "oof_sensitivity": 0.472222,
+        "oof_specificity": 0.856338,
+        "oof_f1": 0.326923,
+        "within_cohort_auroc": 0.814176,
+        "within_cohort_sensitivity": 0.472222,
+        "within_cohort_specificity": 1.0,
+        "within_cohort_f1": 0.641509
+      },
+      "oof_cohort_firing_rates": {
+        "ad:ds006036": {
+          "is_positive_class": true,
+          "n_subjects": 36,
+          "fired": 17,
+          "rate": 0.4722,
+          "mean_prob": 0.5623
+        },
+        "als:eeget_als": {
+          "is_positive_class": false,
+          "n_subjects": 6,
+          "fired": 0,
+          "rate": 0.0,
+          "mean_prob": 0.5286
+        },
+        "hc:ds004348_wake": {
+          "is_positive_class": false,
+          "n_subjects": 5,
+          "fired": 0,
+          "rate": 0.0,
+          "mean_prob": 0.4994
+        },
+        "hc:ds006036": {
+          "is_positive_class": false,
+          "n_subjects": 29,
+          "fired": 0,
+          "rate": 0.0,
+          "mean_prob": 0.4423
+        },
+        "hc:ds007338": {
+          "is_positive_class": false,
+          "n_subjects": 1,
+          "fired": 0,
+          "rate": 0.0,
+          "mean_prob": 0.58
+        },
+        "hc:ds007526_rest": {
+          "is_positive_class": false,
+          "n_subjects": 28,
+          "fired": 1,
+          "rate": 0.0357,
+          "mean_prob": 0.3929
+        },
+        "hc:eeget_als": {
+          "is_positive_class": false,
+          "n_subjects": 170,
+          "fired": 44,
+          "rate": 0.2588,
+          "mean_prob": 0.5632
+        },
+        "pd:ds007526_rest": {
+          "is_positive_class": false,
+          "n_subjects": 116,
+          "fired": 6,
+          "rate": 0.0517,
+          "mean_prob": 0.3996
+        }
+      },
+      "caveat": "5-fold bagged ensemble trained on frontal EEG proxy ds006036 vs. matched CN and cross-disease negatives (PD, ALS, external HC). Public proxy data only \u2014 requires IRB-approved clinical validation."
+    },
+    "PD": {
+      "file": "pd_ensemble.pt",
+      "sha256": "2011ea4b401bba84be7fbe2819d3df598f94a9e59437d02bb4b80e744c63909d",
+      "onnx_file": "pd_ensemble.onnx",
+      "onnx_sha256": "9c5f1f0f21666d842fade11c4f4b310ed1887172e92ced51edfa697fe9694260",
+      "onnx_parity_max_diff": 3.58e-07,
+      "ensemble_folds": 5,
+      "fold_best_epochs": [
+        1,
+        17,
+        5,
+        4,
+        5
+      ],
+      "model_version": "pd-bagged-v2.0",
+      "validation_status": "public_proxy_cv_trained",
+      "is_untrained_scaffold": false,
+      "dataset_keys": [
+        "ds007526_rest",
+        "ds006036",
+        "eeget_als",
+        "ds004348_wake",
+        "ds007338"
+      ],
+      "channel_modes": {
+        "ds007526_rest": "bipolar_eog_proxy",
+        "ds006036": "frontal_eeg_proxy",
+        "eeget_als": "frontal_eeg_proxy",
+        "ds004348_wake": "dedicated_eog",
+        "ds007338": "frontal_eeg_proxy"
+      },
+      "sample_rate_sps": 250,
+      "epoch_len": 250,
+      "n_subjects_pos": 116,
+      "n_subjects_neg": 275,
+      "n_epochs": 17700,
+      "cross_disease_negatives": true,
+      "thresholds": {
+        "initial": 0.5,
+        "confirm": 0.55,
+        "high": 0.78,
+        "youden_threshold": 0.493251,
+        "min_spec_target": 0.85,
+        "search_range": [
+          0.05,
+          0.9
+        ]
+      },
+      "calibrator": {
+        "method": "platt_prior_adjusted",
+        "scale": 1.646309,
+        "bias": -0.01514,
+        "pooled_bias": -0.448936,
+        "prior_pos": 0.39322,
+        "target_prior": 0.5,
+        "logit_shift": 0.433796,
+        "cv_scores": {
+          "identity": 0.249439,
+          "temperature": 0.23265,
+          "platt": 0.199488
+        }
+      },
+      "fusion_head": null,
+      "ablation_waveform_vs_hybrid": {
+        "selected": "waveform_only_calibrated",
+        "waveform": {
+          "within_auroc": 0.638547,
+          "pooled_auroc": 0.890125,
+          "ece": 0.044714,
+          "brier": 0.179745,
+          "max_cross_disease_fpr": 0.2069
+        },
+        "hybrid": {
+          "within_auroc": 0.631773,
+          "ece": 0.047277,
+          "brier": 0.168378,
+          "max_cross_disease_fpr": 0.1724
+        }
+      },
+      "calibration_metrics_oof": {
+        "ece": 0.048063,
+        "brier": 0.187623,
+        "balanced_ece": 0.048063,
+        "balanced_brier": 0.187623,
+        "pooled_ece": 0.044714,
+        "pooled_brier": 0.179745,
+        "method": "platt_prior_adjusted"
+      },
+      "cv_metrics_epoch": {
+        "oof_auroc": 0.795444,
+        "oof_auprc": 0.713665,
+        "oof_sensitivity": 0.762356,
+        "oof_specificity": 0.707076,
+        "oof_f1": 0.688554
+      },
+      "cv_metrics_subject": {
+        "oof_auroc": 0.88906,
+        "oof_auprc": 0.787751,
+        "oof_sensitivity": 0.793103,
+        "oof_specificity": 0.858182,
+        "oof_f1": 0.744939,
+        "within_cohort_auroc": 0.643165,
+        "within_cohort_sensitivity": 0.793103,
+        "within_cohort_specificity": 0.392857,
+        "within_cohort_f1": 0.817778
+      },
+      "oof_cohort_firing_rates": {
+        "ad:ds006036": {
+          "is_positive_class": false,
+          "n_subjects": 36,
+          "fired": 7,
+          "rate": 0.1944,
+          "mean_prob": 0.3873
+        },
+        "als:eeget_als": {
+          "is_positive_class": false,
+          "n_subjects": 6,
+          "fired": 0,
+          "rate": 0.0,
+          "mean_prob": 0.293
+        },
+        "hc:ds004348_wake": {
+          "is_positive_class": false,
+          "n_subjects": 5,
+          "fired": 0,
+          "rate": 0.0,
+          "mean_prob": 0.2556
+        },
+        "hc:ds006036": {
+          "is_positive_class": false,
+          "n_subjects": 29,
+          "fired": 10,
+          "rate": 0.3448,
+          "mean_prob": 0.4169
+        },
+        "hc:ds007338": {
+          "is_positive_class": false,
+          "n_subjects": 1,
+          "fired": 0,
+          "rate": 0.0,
+          "mean_prob": 0.4873
+        },
+        "hc:ds007526_rest": {
+          "is_positive_class": false,
+          "n_subjects": 28,
+          "fired": 17,
+          "rate": 0.6071,
+          "mean_prob": 0.5427
+        },
+        "hc:eeget_als": {
+          "is_positive_class": false,
+          "n_subjects": 170,
+          "fired": 5,
+          "rate": 0.0294,
+          "mean_prob": 0.3071
+        },
+        "pd:ds007526_rest": {
+          "is_positive_class": true,
+          "n_subjects": 116,
+          "fired": 92,
+          "rate": 0.7931,
+          "mean_prob": 0.6259
+        }
+      },
+      "caveat": "5-fold bagged ensemble trained on bipolar ds007526 (EOG1-EOG4, 0.5*(Fp1+Fp2)-CAR) vs. matched HC and cross-disease negatives (AD, ALS, external HC). Public proxy data only \u2014 requires IRB-approved clinical validation."
+    },
+    "MS": {
+      "file": "ms_ensemble.pt",
+      "sha256": "fd5dd4ee4b1da8c3f917743018e2d7b13031aa8ba75101840eab0d308d49761a",
+      "onnx_file": "ms_ensemble.onnx",
+      "onnx_sha256": "89db2a07856ebbe794daf4bad16b9fd6ae6dbe13bab92fa41a1bd5d8b30c7984",
+      "onnx_parity_max_diff": 7.15e-07,
+      "ensemble_folds": 5,
+      "fold_best_epochs": [
+        14,
+        12,
+        12,
+        15,
+        15
+      ],
+      "model_version": "ms-synth-bagged-v2.0",
+      "validation_status": "synthetic_biomarker_baseline",
+      "is_untrained_scaffold": false,
+      "dataset_keys": [
+        "ds007526_rest",
+        "ds006036",
+        "eeget_als",
+        "ds004348_wake",
+        "ds007338"
+      ],
+      "channel_modes": {
+        "ds007526_rest": "bipolar_eog_proxy",
+        "ds006036": "frontal_eeg_proxy",
+        "eeget_als": "frontal_eeg_proxy",
+        "ds004348_wake": "dedicated_eog",
+        "ds007338": "frontal_eeg_proxy"
+      },
+      "sample_rate_sps": 250,
+      "epoch_len": 250,
+      "n_subjects_pos": 34,
+      "n_subjects_neg": 391,
+      "n_epochs": 19740,
+      "cross_disease_negatives": true,
+      "thresholds": {
+        "initial": 0.535,
+        "confirm": 0.585,
+        "high": 0.78,
+        "youden_threshold": 0.777343,
+        "min_spec_target": 0.9,
+        "search_range": [
+          0.05,
+          0.9
+        ]
+      },
+      "calibrator": {
+        "method": "platt_prior_adjusted",
+        "scale": 1.056158,
+        "bias": 0.043116,
+        "pooled_bias": -2.117499,
+        "prior_pos": 0.103343,
+        "target_prior": 0.5,
+        "logit_shift": 2.160615,
+        "cv_scores": {
+          "identity": 0.10928,
+          "temperature": 0.088308,
+          "platt": 0.033154
+        }
+      },
+      "fusion_head": null,
+      "calibration_metrics_oof": {
+        "ece": 0.019704,
+        "brier": 0.067165,
+        "balanced_ece": 0.019704,
+        "balanced_brier": 0.067165,
+        "pooled_ece": 0.010324,
+        "pooled_brier": 0.027114,
+        "method": "platt_prior_adjusted"
+      },
+      "cv_metrics_epoch": {
+        "oof_auroc": 0.954941,
+        "oof_auprc": 0.842319,
+        "oof_sensitivity": 0.889706,
+        "oof_specificity": 0.951864,
+        "oof_f1": 0.771192
+      },
+      "cv_metrics_subject": {
+        "oof_auroc": 0.997442,
+        "oof_auprc": 0.907448,
+        "oof_sensitivity": 1.0,
+        "oof_specificity": 0.997442,
+        "oof_f1": 0.985507
+      },
+      "oof_cohort_firing_rates": {
+        "ad:ds006036": {
+          "is_positive_class": false,
+          "n_subjects": 36,
+          "fired": 0,
+          "rate": 0.0,
+          "mean_prob": 0.1334
+        },
+        "als:eeget_als": {
+          "is_positive_class": false,
+          "n_subjects": 6,
+          "fired": 0,
+          "rate": 0.0,
+          "mean_prob": 0.1421
+        },
+        "hc:ds004348_wake": {
+          "is_positive_class": false,
+          "n_subjects": 5,
+          "fired": 0,
+          "rate": 0.0,
+          "mean_prob": 0.3236
+        },
+        "hc:ds006036": {
+          "is_positive_class": false,
+          "n_subjects": 29,
+          "fired": 0,
+          "rate": 0.0,
+          "mean_prob": 0.1032
+        },
+        "hc:ds007338": {
+          "is_positive_class": false,
+          "n_subjects": 1,
+          "fired": 0,
+          "rate": 0.0,
+          "mean_prob": 0.2493
+        },
+        "hc:ds007526_rest": {
+          "is_positive_class": false,
+          "n_subjects": 28,
+          "fired": 0,
+          "rate": 0.0,
+          "mean_prob": 0.1127
+        },
+        "hc:eeget_als": {
+          "is_positive_class": false,
+          "n_subjects": 170,
+          "fired": 0,
+          "rate": 0.0,
+          "mean_prob": 0.1789
+        },
+        "ms:synthetic": {
+          "is_positive_class": true,
+          "n_subjects": 34,
+          "fired": 34,
+          "rate": 1.0,
+          "mean_prob": 0.8791
+        },
+        "pd:ds007526_rest": {
+          "is_positive_class": false,
+          "n_subjects": 116,
+          "fired": 1,
+          "rate": 0.0086,
+          "mean_prob": 0.1185
+        }
+      },
+      "caveat": "SYNTHETIC BIOMARKER BASELINE \u2014 NOT clinically validated. Trained on real healthy public EOG/PSG baselines with synthesized INO slowing, 2-6 Hz nystagmus, and disconjugate skew/lag vs. matched HC and real PD/AD/ALS negatives."
+    }
+  },
+  "denoiser": {
+    "file": "denoiser_pretrained.pt",
+    "sha256": "7ba2ba62d83f739d905c56095b67564f7b3764a0c3d0ba484d728249663ad47e",
+    "onnx_file": "denoiser.onnx",
+    "onnx_sha256": "b74de0e9369928ba5698ae94dcfbecfaddecec389a5b478b58457b1b6526cfdc",
+    "onnx_parity_max_diff": 9.54e-07,
+    "train_datasets": [
+      "ds004348_wake",
+      "ds007338"
+    ],
+    "val_snr_gain_db": 3.4734,
+    "validation_status": "public_proxy_pretrained"
+  }
+}

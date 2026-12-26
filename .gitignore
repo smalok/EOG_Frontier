@@ -1,0 +1,78 @@
+# Local model weights & checkpoints (Spec Section 7.2)
+*.h5
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.tflite
+
+# Raw & processed datasets (Spec Section 7.2)
+data/raw/
+data/processed/
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Logs, caches & secrets (Spec Section 7.2)
+*.log
+tests/artifacts/
+.env
+.env.*
+!.env.example
+*.key
+backend/data/.eog_aes256_dev.key
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Training notebooks & temporary artifacts (track pre-trained production models only)
+*.ipynb_checkpoints/
+checkpoints/
+artifacts/*
+!artifacts/models/
+!artifacts/models/*.onnx
+!artifacts/models/*.pt
+!artifacts/models/manifest.json
+runs/
+wandb/
+
+# Local private/scratch/media folders (never commit)
+journal_documentation/
+gemini_work/
+demo_video/
+.agents/
+
+# Frontend (Next.js / Node / Vitest)
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/coverage/
+frontend/.turbo/
+*.tsbuildinfo
+
+# Firmware (PlatformIO)
+firmware/esp32s3_ads1299/.pio/
+firmware/esp32s3_ads1299/.vscode/
+firmware/esp32s3_ads1299/include/wifi_secrets.h
+
+# Local SQLite DBs & backups (track migrated portable plaintext DB only)
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.bak*
+backend/data/*.db-wal
+backend/data/*.db-shm
+backend/data/*.bak*
+!backend/data/eog_frontier.db
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
